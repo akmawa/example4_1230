@@ -3,9 +3,502 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>인사</title>
+  <title>카일네 집에서 자기소개</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Jua", "Malgun Gothic", sans-serif;
+      color: #5a4a32;
+      word-break: keep-all;
+      background: #0b2942;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* 첫 화면: 카일의 집 외부 */
+    .entrance {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 8px 4px 2vh;
+      overflow: auto;
+      background: #7cc84e url("images/village.svg") center bottom / cover no-repeat;
+    }
+
+    .entrance h1 {
+      margin: auto 0 4px;
+      text-align: center;
+      color: #3f7d20;
+      font-size: clamp(1.5rem, 5vw, 2.6rem);
+      text-shadow: 0 2px 0 #fff, 0 0 12px #fff;
+    }
+
+    .guide {
+      margin-bottom: 4px;
+      text-align: center;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: bold;
+      text-shadow: 0 1px 0 #fff, 0 0 8px #fff;
+    }
+
+    /* 문 위치를 이미지 크기에 맞춰 %로 지정 */
+    .house {
+      position: relative;
+      flex-shrink: 0;
+      width: max(260px, min(98vw, 1100px, 100vh - 130px));
+    }
+
+    .house img { display: block; width: 100%; }
+
+    .door {
+      position: absolute;
+      left: 46.5%;
+      top: 48%;
+      width: 31%;
+      height: 43%;
+      border: 0;
+      border-radius: 50% 50% 4px 4px / 35% 35% 4px 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .door:hover, .door:focus-visible { box-shadow: 0 0 24px 8px #fff59d; outline: none; }
+
+    /* 집 내부: 방 이미지 비율(917:610)을 유지하는 무대 */
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main:focus { outline: none; }
+
+    .room {
+      --unit: min(100vw / 917, (100vh - 28px) / 610);
+      position: relative;
+      width: calc(917 * var(--unit));
+      height: calc(610 * var(--unit));
+      overflow: hidden;
+      background: url("images/kyle-room.jpg") center / 100% 100% no-repeat;
+    }
+
+    .message {
+      position: absolute;
+      z-index: 999;
+      left: 50%;
+      top: 2%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 94%;
+      padding: 6px 18px;
+      border: 3px solid #8bc34a;
+      border-radius: 20px;
+      background: rgba(255, 250, 232, 0.94);
+      text-align: center;
+      font-size: clamp(0.75rem, 1.8vw, 1rem);
+    }
+
+    .message strong { color: #3f7d20; }
+
+    /* 캐릭터: left/top은 발의 위치 */
+    .kyle {
+      position: absolute;
+      width: 11%;
+      transform: translate(-50%, -96%);
+      filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+
+    .kyle img { display: block; width: 100%; transform-origin: 50% 100%; }
+
+    .kyle.walking img { animation: waddle 0.35s ease-in-out infinite alternate; }
+
+    @keyframes waddle {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg) translateY(-5%); }
+    }
+
+    /* 나가는 문 (방 아래쪽) */
+    .exit {
+      position: absolute;
+      left: 50.5%;
+      bottom: 0;
+      width: 11%;
+      height: 12%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      transform: translateX(-50%);
+      border: 4px solid #5d3a1a;
+      border-bottom: 0;
+      border-radius: 40px 40px 0 0;
+      background: repeating-linear-gradient(90deg, #d9b77e 0 18%, #c29a5f 18% 20%);
+    }
+
+    .exit span {
+      margin-top: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(255, 250, 232, 0.94);
+      font-size: clamp(0.6rem, 1.3vw, 0.8rem);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    /* 상자 */
+    .chest {
+      position: absolute;
+      width: 9%;
+      transform: translate(-50%, -100%);
+      text-align: center;
+    }
+
+    .chest-title {
+      display: inline-block;
+      white-space: nowrap;
+      margin-bottom: 4px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(255, 250, 232, 0.94);
+      font-size: clamp(0.6rem, 1.3vw, 0.8rem);
+      font-weight: bold;
+    }
+
+    .box { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+
+    .box::before,
+    .box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      border: 3px solid #5d3a1a;
+    }
+
+    /* 몸통 */
+    .box::before {
+      bottom: 0;
+      height: 62%;
+      border-radius: 4px 4px 8px 8px;
+      background: linear-gradient(90deg, transparent 42%, #ffd54f 42% 58%, transparent 58%), #b9793c;
+    }
+
+    /* 뚜껑 */
+    .box::after {
+      top: 6%;
+      height: 36%;
+      border-radius: 45% 45% 4px 4px;
+      background: linear-gradient(90deg, transparent 42%, #ffd54f 42% 58%, transparent 58%), #d2954f;
+      transform-origin: 0 100%;
+      transition: transform 0.3s;
+    }
+
+    .chest.open .box::after { transform: rotate(-32deg); }
+
+    .chest.open .box { filter: drop-shadow(0 0 10px #fff59d); }
+
+    /* 상자를 열면 나오는 내용 */
+    .panel {
+      position: absolute;
+      z-index: 1000;
+      width: max-content;
+      min-width: 180px;
+      max-width: min(300px, 90%);
+      padding: 12px 18px;
+      border: 4px solid #8bc34a;
+      border-radius: 22px;
+      background: rgba(255, 250, 232, 0.97);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      font-size: clamp(0.8rem, 1.8vw, 1rem);
+      animation: pop 0.2s ease-out;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; scale: 0.8; }
+    }
+
+    .panel h2 { margin-bottom: 8px; font-size: 1.1em; color: #3f7d20; }
+
+    ul { list-style: none; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tags li { padding: 4px 12px; border-radius: 999px; background: #e6f4c8; }
+
+    /* 능력치 가로 막대그래프 */
+    .stat {
+      display: grid;
+      grid-template-columns: 6em 100px 4em;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .bar { height: 16px; overflow: hidden; border-radius: 999px; background: #e8dfc4; }
+
+    .fill {
+      width: calc(var(--score) * 10%);
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #aed581, #558b2f);
+      animation: grow 0.8s ease-out;
+    }
+
+    @keyframes grow {
+      from { width: 0; }
+    }
+
+    .score { text-align: right; white-space: nowrap; }
+
+    footer { padding: 6px; text-align: center; font-size: 0.7rem; color: #fff; }
+
+    footer a { color: inherit; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kyle.walking img, .panel, .fill { animation: none; }
+      .box::after { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <h1>나는 김주민입니다</h1>
+  <div class="entrance" id="entrance">
+    <h1>놀러와요 주민의집으로</h1>
+    <p class="guide">문을 열고 들어오세요</p>
+    <div class="house">
+      <img src="https://soopool.art/image/acnh/out/360px-House_of_Prince_NH_Model.png" alt="카일의 집 외부">
+      <button type="button" class="door" id="door" aria-label="집 안으로 들어가기"></button>
+    </div>
+  </div>
+
+  <main id="inside" tabindex="-1" hidden>
+    <div class="room" id="room">
+      <p class="message">
+        어서 와, 이리오슈! 나랑 닮은 캐릭터는 <strong>동물의 숲 카일</strong>이야.<br>
+        <strong>W A S D</strong> 키로 움직여서 상자에 다가가 봐. 아래 문으로 가면 밖으로 나가.
+      </p>
+
+      <!-- data-x, data-y: 방 이미지(917x610) 기준 상자 바닥 가운데 위치 -->
+      <div class="chest" data-x="250" data-y="300" data-panel="hobby">
+        <span class="chest-title">취미</span>
+        <div class="box"></div>
+      </div>
+      <div class="chest" data-x="600" data-y="300" data-panel="interest">
+        <span class="chest-title">관심있는 분야</span>
+        <div class="box"></div>
+      </div>
+      <div class="chest" data-x="160" data-y="460" data-panel="food">
+        <span class="chest-title">좋아하는 음식</span>
+        <div class="box"></div>
+      </div>
+      <div class="chest" data-x="330" data-y="565" data-panel="dream">
+        <span class="chest-title">장래희망</span>
+        <div class="box"></div>
+      </div>
+      <div class="chest" data-x="630" data-y="480" data-panel="stats">
+        <span class="chest-title">능력치</span>
+        <div class="box"></div>
+      </div>
+
+      <div class="exit"><span>나가는 문</span></div>
+
+      <div class="kyle" id="kyle">
+        <img src="https://soopool.art/image/acnh/animal/Prince.png" alt="동물의 숲 캐릭터 카일">
+      </div>
+
+      <div aria-live="polite">
+        <section class="panel" id="hobby" hidden>
+          <h2>🎮 취미</h2>
+          <ul class="tags">
+            <li>맛집탐방</li>
+            <li>풋살</li>
+            <li>롤</li>
+          </ul>
+        </section>
+        <section class="panel" id="food" hidden>
+          <h2>🍚 좋아하는 음식</h2>
+          <ul class="tags">
+            <li>회</li>
+            <li>삼겹살</li>
+            <li>국밥</li>
+          </ul>
+        </section>
+        <section class="panel" id="interest" hidden>
+          <h2>🌍 관심있는 분야</h2>
+          <p>지구는 둥근가?</p>
+        </section>
+        <section class="panel" id="dream" hidden>
+          <h2>🎣 장래희망</h2>
+          <p>낚시하러 여기저기 다니는 한량</p>
+        </section>
+        <section class="panel" id="stats" hidden>
+          <h2>📊 나의 능력치</h2>
+          <ul>
+            <li class="stat">
+              <span>빨리먹기</span>
+              <div class="bar" aria-hidden="true"><div class="fill" style="--score: 9"></div></div>
+              <span class="score">9 / 10</span>
+            </li>
+            <li class="stat">
+              <span>빨리달리기</span>
+              <div class="bar" aria-hidden="true"><div class="fill" style="--score: 10"></div></div>
+              <span class="score">10 / 10</span>
+            </li>
+            <li class="stat">
+              <span>빨리자기</span>
+              <div class="bar" aria-hidden="true"><div class="fill" style="--score: 8"></div></div>
+              <span class="score">8 / 10</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      이미지 참고: <a href="https://animalcrossing.soopoolleaf.com/ko/acna/Prince/">동물의 숲 주민 백과 - 카일</a> · 캐릭터 및 게임 이미지 © Nintendo
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var WIDTH = 917, HEIGHT = 610;   // 방 이미지 크기 (좌표의 기준)
+      var SPEED = 240;                 // 1초에 움직이는 거리
+      var REACH = 75;                  // 상자가 열리는 거리
+
+      var inside = document.getElementById("inside");
+      var room = document.getElementById("room");
+      var kyle = document.getElementById("kyle");
+      var chests = Array.prototype.slice.call(document.querySelectorAll(".chest"));
+      var START = { x: 460, y: 430 };
+      var DOOR = { x: 463, y: 565, halfWidth: 45 };   // 이 안에 들어오면 밖으로 나간다
+      var position = { x: START.x, y: START.y };
+      var pressed = {};
+      var opened = null;
+      var last = null;
+
+      chests.forEach(function (chest) {
+        chest.style.left = chest.dataset.x / WIDTH * 100 + "%";
+        chest.style.top = chest.dataset.y / HEIGHT * 100 + "%";
+        chest.style.zIndex = chest.dataset.y;
+      });
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function drawKyle() {
+        kyle.style.left = position.x / WIDTH * 100 + "%";
+        kyle.style.top = position.y / HEIGHT * 100 + "%";
+        kyle.style.zIndex = Math.round(position.y);   // 아래에 있는 것이 앞에 보이게
+      }
+
+      // 내용 상자를 보물상자 위(공간이 없으면 아래)에 놓되, 방 밖으로 나가지 않게 한다
+      function placePanel(chest, panel) {
+        var scale = room.clientWidth / WIDTH;
+        var x = chest.dataset.x * scale;
+        var bottom = chest.dataset.y * scale;
+        // 상자와 카일 머리 중 더 높은 곳보다 위에 놓는다
+        var head = position.y * scale - kyle.offsetHeight;
+        var top = Math.min(bottom - chest.offsetHeight, head) - panel.offsetHeight - 6;
+        if (top < 4) top = Math.max(bottom, position.y * scale) + 6;
+        panel.style.left = clamp(x - panel.offsetWidth / 2, 4, room.clientWidth - panel.offsetWidth - 4) + "px";
+        panel.style.top = clamp(top, 4, room.clientHeight - panel.offsetHeight - 4) + "px";
+      }
+
+      // 가장 가까운 상자 하나만 연다
+      function checkChests() {
+        var nearest = null;
+        var best = REACH;
+        chests.forEach(function (chest) {
+          var distance = Math.hypot(position.x - chest.dataset.x, position.y - chest.dataset.y);
+          if (distance < best) {
+            best = distance;
+            nearest = chest;
+          }
+        });
+        if (nearest === opened) return;
+
+        if (opened) {
+          opened.classList.remove("open");
+          document.getElementById(opened.dataset.panel).hidden = true;
+        }
+        opened = nearest;
+        if (opened) {
+          var panel = document.getElementById(opened.dataset.panel);
+          opened.classList.add("open");
+          panel.hidden = false;
+          placePanel(opened, panel);
+        }
+      }
+
+      // 밖으로 나가고, 다음에 들어올 때를 위해 처음 상태로 돌린다
+      function goOutside() {
+        pressed = {};
+        position = { x: START.x, y: START.y };
+        kyle.classList.remove("walking");
+        drawKyle();
+        checkChests();
+        inside.hidden = true;
+        document.getElementById("entrance").hidden = false;
+        document.getElementById("door").focus();
+      }
+
+      function step(time) {
+        var seconds = last === null ? 0 : Math.min((time - last) / 1000, 0.05);
+        last = time;
+
+        var dx = (pressed.KeyD ? 1 : 0) - (pressed.KeyA ? 1 : 0);
+        var dy = (pressed.KeyS ? 1 : 0) - (pressed.KeyW ? 1 : 0);
+        var length = Math.hypot(dx, dy);
+        kyle.classList.toggle("walking", length > 0);
+
+        if (length > 0) {
+          // 바닥 범위 안에서만 움직인다
+          position.x = clamp(position.x + dx / length * SPEED * seconds, 80, 840);
+          position.y = clamp(position.y + dy / length * SPEED * seconds, 260, 595);
+          drawKyle();
+          checkChests();
+          if (opened) placePanel(opened, document.getElementById(opened.dataset.panel));
+          if (position.y >= DOOR.y && Math.abs(position.x - DOOR.x) < DOOR.halfWidth) goOutside();
+        }
+        requestAnimationFrame(step);
+      }
+
+      // event.code를 쓰면 한글 입력 상태에서도 WASD가 동작한다
+      window.addEventListener("keydown", function (event) {
+        if (inside.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (/^Key[WASD]$/.test(event.code)) {
+          pressed[event.code] = true;
+          event.preventDefault();
+        }
+      });
+      window.addEventListener("keyup", function (event) {
+        delete pressed[event.code];
+      });
+      window.addEventListener("blur", function () {
+        pressed = {};
+      });
+      window.addEventListener("resize", function () {
+        if (opened) placePanel(opened, document.getElementById(opened.dataset.panel));
+      });
+
+      document.getElementById("door").addEventListener("click", function () {
+        document.getElementById("entrance").hidden = true;
+        inside.hidden = false;
+        window.scrollTo(0, 0);
+        inside.focus();
+      });
+
+      drawKyle();
+      requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 </html>

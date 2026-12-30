@@ -1,0 +1,569 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3ee"/><stop offset=".6" stop-color="#cdf0ff"/></linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d45a"/><stop offset="1" stop-color="#4ea83c"/></linearGradient>
+  <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98a55"/><stop offset="1" stop-color="#6d4526"/></linearGradient>
+  <linearGradient id="needle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4bb070"/><stop offset="1" stop-color="#175e44"/></linearGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2a577"/><stop offset="1" stop-color="#99704f"/></linearGradient>
+  <pattern id="tri" width="80" height="70" patternUnits="userSpaceOnUse">
+    <path d="M20 8l13 22H7zM60 43l13 22H47z" fill="#2f8a2c" opacity=".16"/>
+    <path d="M60 8l13 22H47zM20 43l13 22H7z" fill="#d6ff9a" opacity=".12"/>
+  </pattern>
+  <path id="l0" d="M0-13Q13-6 9 5Q5 13 0 14Q-5 13-9 5Q-13-6 0-13z" fill="#8fd65c"/>
+  <path id="l1" d="M0-13Q13-6 9 5Q5 13 0 14Q-5 13-9 5Q-13-6 0-13z" fill="#4fae47"/>
+  <path id="l2" d="M0-13Q13-6 9 5Q5 13 0 14Q-5 13-9 5Q-13-6 0-13z" fill="#2c8540"/>
+  <g id="tuft"><path d="M-14 0q4-8 2-18q8 7 9 15q1-16 7-24q4 12 1 23q5-12 13-15q-4 10-3 19q-14 5-29 0z" fill="#3f9a34"/></g>
+  <g id="weed"><path d="M0 0q-18-4-22-20q16 0 22 14q-8-22 0-34q10 14 2 34q6-16 22-16q-4 18-24 22z" fill="#2f8f3c"/></g>
+  <g id="flower"><path d="M0 2v16" stroke="#2f7a28" stroke-width="4"/><g fill="currentColor"><ellipse cy="-9" rx="7" ry="9"/><ellipse cx="9" cy="-2" rx="9" ry="7"/><ellipse cx="5" cy="7" rx="7" ry="8"/><ellipse cx="-5" cy="7" rx="7" ry="8"/><ellipse cx="-9" cy="-2" rx="9" ry="7"/></g><circle r="5" fill="#ffd23f"/></g>
+  <g id="apple"><circle r="15" fill="#e8392f"/><circle cx="-5" cy="-5" r="5" fill="#ff8a70"/><path d="M0-14q2-8 8-10" stroke="#5a3a1e" stroke-width="3" fill="none"/></g>
+  <g id="cloud" fill="#fff"><circle cx="40" cy="45" r="28"/><circle cx="82" cy="32" r="40"/><circle cx="126" cy="48" r="28"/><rect x="28" y="45" width="112" height="31" rx="15"/></g>
+<g id="oak">
+<ellipse cx="10" cy="2" rx="105" ry="20" fill="#1d4d1f" opacity=".3"/>
+<path d="M-34 4q18-8 17-34l-3-70h40l-2 70q0 26 20 34q-18 4-28-6q-8 12-18 1q-12 9-26 5z" fill="url(#bark)"/>
+<g fill="#1f6b34"><ellipse cx="0" cy="-150" rx="96" ry="78"/><ellipse cx="0" cy="-210" rx="70" ry="55"/></g>
+<use href="#l0" transform="translate(-52 -198) rotate(12)"/>
+<use href="#l2" transform="translate(-25 -93) rotate(5)"/>
+<use href="#l2" transform="translate(39 -87) rotate(-18)"/>
+<use href="#l2" transform="translate(-23 -117) rotate(-14)"/>
+<use href="#l1" transform="translate(10 -170) rotate(5)"/>
+<use href="#l0" transform="translate(39 -203) rotate(28)"/>
+<use href="#l1" transform="translate(-17 -135) rotate(26)"/>
+<use href="#l2" transform="translate(87 -132) rotate(16)"/>
+<use href="#l2" transform="translate(3 -109) rotate(2)"/>
+<use href="#l2" transform="translate(-8 -103) rotate(6)"/>
+<use href="#l2" transform="translate(53 -112) rotate(-26)"/>
+<use href="#l0" transform="translate(-59 -200) rotate(-4)"/>
+<use href="#l1" transform="translate(66 -176) rotate(-10)"/>
+<use href="#l0" transform="translate(-5 -198) rotate(2)"/>
+<use href="#l1" transform="translate(-16 -138) rotate(21)"/>
+<use href="#l1" transform="translate(-74 -123) rotate(20)"/>
+<use href="#l2" transform="translate(-59 -99) rotate(-26)"/>
+<use href="#l2" transform="translate(27 -110) rotate(-17)"/>
+<use href="#l2" transform="translate(-5 -117) rotate(25)"/>
+<use href="#l0" transform="translate(-74 -181) rotate(-4)"/>
+<use href="#l0" transform="translate(25 -214) rotate(7)"/>
+<use href="#l2" transform="translate(-63 -101) rotate(16)"/>
+<use href="#l0" transform="translate(-55 -192) rotate(12)"/>
+<use href="#l2" transform="translate(-31 -102) rotate(-14)"/>
+<use href="#l2" transform="translate(29 -85) rotate(14)"/>
+<use href="#l2" transform="translate(-3 -119) rotate(-28)"/>
+<use href="#l0" transform="translate(28 -218) rotate(-16)"/>
+<use href="#l2" transform="translate(87 -119) rotate(15)"/>
+<use href="#l2" transform="translate(88 -165) rotate(-25)"/>
+<use href="#l0" transform="translate(-35 -179) rotate(-26)"/>
+<use href="#l2" transform="translate(78 -146) rotate(27)"/>
+<use href="#l1" transform="translate(35 -202) rotate(22)"/>
+<use href="#l2" transform="translate(64 -118) rotate(-29)"/>
+<use href="#l2" transform="translate(67 -123) rotate(-21)"/>
+<use href="#l1" transform="translate(-46 -134) rotate(-7)"/>
+<use href="#l1" transform="translate(22 -141) rotate(10)"/>
+<use href="#l1" transform="translate(13 -182) rotate(16)"/>
+<use href="#l0" transform="translate(7 -184) rotate(-30)"/>
+<use href="#l2" transform="translate(61 -155) rotate(-30)"/>
+<use href="#l2" transform="translate(43 -94) rotate(10)"/>
+<use href="#l1" transform="translate(82 -186) rotate(3)"/>
+<use href="#l2" transform="translate(-40 -89) rotate(-29)"/>
+<use href="#l2" transform="translate(61 -161) rotate(-20)"/>
+<use href="#l1" transform="translate(44 -170) rotate(2)"/>
+<use href="#l2" transform="translate(37 -90) rotate(-5)"/>
+<use href="#l2" transform="translate(-33 -105) rotate(-21)"/>
+<use href="#l2" transform="translate(19 -113) rotate(-17)"/>
+<use href="#l1" transform="translate(35 -190) rotate(-10)"/>
+<use href="#l1" transform="translate(-58 -115) rotate(-29)"/>
+<use href="#l2" transform="translate(71 -120) rotate(10)"/>
+<use href="#l2" transform="translate(10 -101) rotate(-8)"/>
+<use href="#l0" transform="translate(-11 -197) rotate(-21)"/>
+<use href="#l2" transform="translate(-14 -85) rotate(10)"/>
+<use href="#l0" transform="translate(41 -218) rotate(12)"/>
+<use href="#l2" transform="translate(-1 -88) rotate(-16)"/>
+<use href="#l1" transform="translate(-2 -188) rotate(-9)"/>
+<use href="#l0" transform="translate(-76 -163) rotate(-1)"/>
+<use href="#l1" transform="translate(21 -129) rotate(-27)"/>
+<use href="#l0" transform="translate(-89 -175) rotate(-9)"/>
+<use href="#l1" transform="translate(-90 -134) rotate(5)"/>
+<use href="#l0" transform="translate(-34 -204) rotate(24)"/>
+<use href="#l1" transform="translate(61 -178) rotate(4)"/>
+<use href="#l1" transform="translate(16 -187) rotate(-11)"/>
+<use href="#l1" transform="translate(58 -191) rotate(-13)"/>
+<use href="#l2" transform="translate(37 -106) rotate(-16)"/>
+<use href="#l1" transform="translate(9 -162) rotate(16)"/>
+<use href="#l0" transform="translate(-28 -203) rotate(-27)"/>
+<use href="#l2" transform="translate(-46 -84) rotate(26)"/>
+<use href="#l2" transform="translate(17 -93) rotate(-27)"/>
+<use href="#l2" transform="translate(3 -114) rotate(12)"/>
+<use href="#l0" transform="translate(2 -193) rotate(-21)"/>
+<use href="#l2" transform="translate(-33 -82) rotate(8)"/>
+<use href="#l2" transform="translate(-44 -91) rotate(-1)"/>
+<use href="#l2" transform="translate(36 -117) rotate(26)"/>
+<use href="#l1" transform="translate(10 -196) rotate(-7)"/>
+<use href="#l2" transform="translate(2 -140) rotate(-4)"/>
+<use href="#l1" transform="translate(48 -189) rotate(0)"/>
+<use href="#l1" transform="translate(50 -131) rotate(-19)"/>
+<use href="#l0" transform="translate(10 -211) rotate(0)"/>
+<use href="#l1" transform="translate(-3 -165) rotate(9)"/>
+<use href="#l0" transform="translate(-22 -177) rotate(16)"/>
+<use href="#l1" transform="translate(-38 -143) rotate(-14)"/>
+<use href="#l2" transform="translate(12 -98) rotate(-29)"/>
+<use href="#l2" transform="translate(-26 -123) rotate(-19)"/>
+<use href="#l2" transform="translate(90 -137) rotate(-24)"/>
+<use href="#l2" transform="translate(74 -166) rotate(8)"/>
+<use href="#l1" transform="translate(33 -207) rotate(20)"/>
+<use href="#l2" transform="translate(84 -170) rotate(-9)"/>
+<use href="#l0" transform="translate(-14 -168) rotate(8)"/>
+<use href="#l0" transform="translate(-56 -178) rotate(13)"/>
+<use href="#l2" transform="translate(-46 -100) rotate(8)"/>
+<use href="#l1" transform="translate(-66 -106) rotate(-21)"/>
+<use href="#l2" transform="translate(-60 -113) rotate(-6)"/>
+<use href="#l2" transform="translate(79 -160) rotate(28)"/>
+<use href="#l2" transform="translate(-27 -99) rotate(16)"/>
+<use href="#l0" transform="translate(45 -215) rotate(-10)"/>
+<use href="#l2" transform="translate(90 -126) rotate(-30)"/>
+<use href="#l1" transform="translate(-17 -127) rotate(-11)"/>
+<use href="#l1" transform="translate(63 -177) rotate(-11)"/>
+<use href="#l1" transform="translate(72 -196) rotate(10)"/>
+<use href="#l2" transform="translate(65 -120) rotate(-28)"/>
+<use href="#l0" transform="translate(-63 -184) rotate(12)"/>
+<use href="#l0" transform="translate(-38 -194) rotate(17)"/>
+<use href="#l2" transform="translate(-10 -94) rotate(29)"/>
+<use href="#l2" transform="translate(-39 -125) rotate(20)"/>
+<use href="#l1" transform="translate(-69 -122) rotate(28)"/>
+<use href="#l1" transform="translate(50 -166) rotate(15)"/>
+<use href="#l2" transform="translate(-12 -108) rotate(-17)"/>
+<use href="#l1" transform="translate(20 -144) rotate(9)"/>
+<use href="#l2" transform="translate(41 -84) rotate(-23)"/>
+<use href="#l1" transform="translate(45 -178) rotate(3)"/>
+<use href="#l1" transform="translate(-57 -144) rotate(7)"/>
+<use href="#l0" transform="translate(-42 -175) rotate(-24)"/>
+<use href="#l2" transform="translate(4 -85) rotate(6)"/>
+<use href="#l1" transform="translate(27 -152) rotate(-16)"/>
+<use href="#l1" transform="translate(-34 -133) rotate(20)"/>
+<use href="#l2" transform="translate(70 -109) rotate(3)"/>
+<use href="#l1" transform="translate(-38 -136) rotate(-2)"/>
+<use href="#l2" transform="translate(-22 -132) rotate(-20)"/>
+<use href="#l2" transform="translate(35 -168) rotate(3)"/>
+<use href="#l2" transform="translate(34 -84) rotate(0)"/>
+<use href="#l2" transform="translate(-35 -97) rotate(15)"/>
+<use href="#l1" transform="translate(-27 -126) rotate(15)"/>
+<use href="#l2" transform="translate(49 -97) rotate(26)"/>
+<use href="#l1" transform="translate(-2 -165) rotate(-24)"/>
+<use href="#l0" transform="translate(57 -197) rotate(25)"/>
+<use href="#l2" transform="translate(29 -83) rotate(-18)"/>
+<use href="#l1" transform="translate(26 -189) rotate(-16)"/>
+<use href="#l2" transform="translate(-5 -94) rotate(5)"/>
+<use href="#l1" transform="translate(23 -169) rotate(-1)"/>
+<use href="#l1" transform="translate(-4 -152) rotate(-25)"/>
+<use href="#l1" transform="translate(-74 -147) rotate(26)"/>
+<use href="#l1" transform="translate(77 -165) rotate(-28)"/>
+<use href="#l2" transform="translate(58 -143) rotate(10)"/>
+<use href="#l1" transform="translate(31 -181) rotate(27)"/>
+<use href="#l2" transform="translate(56 -92) rotate(12)"/>
+<use href="#l2" transform="translate(62 -101) rotate(8)"/>
+<use href="#l0" transform="translate(23 -208) rotate(-25)"/>
+<use href="#l1" transform="translate(-31 -155) rotate(15)"/>
+<use href="#l1" transform="translate(-54 -136) rotate(-20)"/>
+<use href="#l0" transform="translate(28 -198) rotate(-6)"/>
+<use href="#l2" transform="translate(-14 -90) rotate(19)"/>
+<use href="#l2" transform="translate(-72 -100) rotate(28)"/>
+<use href="#l1" transform="translate(-81 -159) rotate(-26)"/>
+<use href="#l0" transform="translate(-1 -185) rotate(-1)"/>
+<use href="#l1" transform="translate(25 -137) rotate(23)"/>
+<use href="#l2" transform="translate(-45 -83) rotate(-26)"/>
+<use href="#l1" transform="translate(88 -179) rotate(-24)"/>
+<use href="#l2" transform="translate(-13 -121) rotate(13)"/>
+<use href="#l2" transform="translate(-25 -117) rotate(-21)"/>
+<use href="#l2" transform="translate(51 -213) rotate(8)"/>
+<use href="#l2" transform="translate(-55 -190) rotate(-8)"/>
+<use href="#l1" transform="translate(-25 -200) rotate(6)"/>
+<use href="#l1" transform="translate(-16 -212) rotate(5)"/>
+<use href="#l2" transform="translate(48 -193) rotate(21)"/>
+<use href="#l0" transform="translate(32 -236) rotate(12)"/>
+<use href="#l1" transform="translate(56 -227) rotate(-30)"/>
+<use href="#l1" transform="translate(-40 -206) rotate(-8)"/>
+<use href="#l1" transform="translate(-29 -205) rotate(-19)"/>
+<use href="#l1" transform="translate(-11 -194) rotate(21)"/>
+<use href="#l2" transform="translate(23 -189) rotate(27)"/>
+<use href="#l0" transform="translate(-22 -229) rotate(19)"/>
+<use href="#l0" transform="translate(-18 -261) rotate(14)"/>
+<use href="#l0" transform="translate(-14 -246) rotate(-5)"/>
+<use href="#l1" transform="translate(14 -206) rotate(4)"/>
+<use href="#l2" transform="translate(42 -203) rotate(-30)"/>
+<use href="#l1" transform="translate(-10 -201) rotate(14)"/>
+<use href="#l0" transform="translate(-58 -238) rotate(-19)"/>
+<use href="#l0" transform="translate(-38 -243) rotate(1)"/>
+<use href="#l1" transform="translate(-25 -227) rotate(-5)"/>
+<use href="#l2" transform="translate(57 -210) rotate(24)"/>
+<use href="#l0" transform="translate(-26 -233) rotate(28)"/>
+<use href="#l1" transform="translate(-38 -214) rotate(17)"/>
+<use href="#l2" transform="translate(22 -193) rotate(-6)"/>
+<use href="#l1" transform="translate(13 -231) rotate(-18)"/>
+<use href="#l0" transform="translate(9 -240) rotate(-29)"/>
+<use href="#l1" transform="translate(-62 -211) rotate(1)"/>
+<use href="#l1" transform="translate(32 -233) rotate(22)"/>
+<use href="#l1" transform="translate(-59 -204) rotate(11)"/>
+<use href="#l1" transform="translate(-34 -220) rotate(3)"/>
+<use href="#l2" transform="translate(-2 -196) rotate(-3)"/>
+<use href="#l2" transform="translate(-40 -180) rotate(-23)"/>
+<use href="#l0" transform="translate(-62 -226) rotate(-4)"/>
+<use href="#l2" transform="translate(50 -219) rotate(20)"/>
+<use href="#l1" transform="translate(-35 -204) rotate(2)"/>
+<use href="#l1" transform="translate(-46 -192) rotate(3)"/>
+<use href="#l1" transform="translate(-56 -209) rotate(17)"/>
+<use href="#l2" transform="translate(-5 -161) rotate(22)"/>
+<use href="#l1" transform="translate(-28 -222) rotate(18)"/>
+<use href="#l1" transform="translate(-22 -205) rotate(-25)"/>
+<use href="#l1" transform="translate(-39 -233) rotate(-7)"/>
+<use href="#l1" transform="translate(13 -219) rotate(15)"/>
+<use href="#l1" transform="translate(42 -223) rotate(-4)"/>
+<use href="#l2" transform="translate(14 -182) rotate(13)"/>
+<use href="#l2" transform="translate(-20 -200) rotate(-6)"/>
+<use href="#l0" transform="translate(24 -236) rotate(13)"/>
+<use href="#l2" transform="translate(46 -177) rotate(-2)"/>
+<use href="#l1" transform="translate(-35 -211) rotate(3)"/>
+<use href="#l1" transform="translate(-26 -230) rotate(25)"/>
+<use href="#l2" transform="translate(59 -194) rotate(-19)"/>
+<use href="#l1" transform="translate(0 -212) rotate(16)"/>
+<use href="#l2" transform="translate(-28 -203) rotate(-27)"/>
+<use href="#l0" transform="translate(-2 -244) rotate(-22)"/>
+<use href="#l2" transform="translate(38 -178) rotate(-13)"/>
+<use href="#l2" transform="translate(28 -171) rotate(-9)"/>
+<use href="#l1" transform="translate(-16 -227) rotate(-10)"/>
+<use href="#l1" transform="translate(-40 -206) rotate(15)"/>
+<use href="#l1" transform="translate(-3 -222) rotate(-12)"/>
+<use href="#l1" transform="translate(-12 -201) rotate(-8)"/>
+<use href="#l2" transform="translate(-49 -184) rotate(0)"/>
+<use href="#l1" transform="translate(61 -209) rotate(29)"/>
+<use href="#l0" transform="translate(13 -241) rotate(17)"/>
+<use href="#l1" transform="translate(-27 -213) rotate(11)"/>
+<use href="#l1" transform="translate(-60 -207) rotate(-9)"/>
+<use href="#l1" transform="translate(-63 -195) rotate(-4)"/>
+<use href="#l1" transform="translate(64 -224) rotate(-24)"/>
+<use href="#l1" transform="translate(12 -212) rotate(-22)"/>
+<use href="#l2" transform="translate(6 -201) rotate(0)"/>
+<use href="#l1" transform="translate(-37 -219) rotate(-3)"/>
+<use href="#l0" transform="translate(-6 -236) rotate(-20)"/>
+<use href="#l0" transform="translate(-63 -209) rotate(14)"/>
+<use href="#l2" transform="translate(32 -169) rotate(-12)"/>
+<use href="#l0" transform="translate(-26 -247) rotate(-6)"/>
+<use href="#l2" transform="translate(-15 -180) rotate(20)"/>
+<use href="#l2" transform="translate(-19 -181) rotate(23)"/>
+<use href="#l2" transform="translate(36 -183) rotate(-23)"/>
+<use href="#l0" transform="translate(-45 -239) rotate(-9)"/>
+<use href="#l2" transform="translate(-54 -187) rotate(22)"/>
+<use href="#l1" transform="translate(39 -236) rotate(1)"/>
+<use href="#l2" transform="translate(20 -180) rotate(-25)"/>
+</g>
+<g id="cedar">
+<ellipse cx="6" cy="0" rx="70" ry="13" fill="#1d4d1f" opacity=".3"/>
+<rect x="-12" y="-45" width="24" height="46" rx="6" fill="url(#bark)"/>
+<path d="M0 -122Q42 -70 84 -40q-21 18 -42 0q-21 18 -42 0q-21 18 -42 0q-21 18 -42 0Q-42 -70 0 -122z" fill="url(#needle)" stroke="#14563c" stroke-width="3"/>
+<path d="M0 -174Q35 -122 70 -92q-17 18 -35 0q-17 18 -35 0q-17 18 -35 0q-17 18 -35 0Q-35 -122 0 -174z" fill="url(#needle)" stroke="#14563c" stroke-width="3"/>
+<path d="M0 -224Q27 -172 55 -142q-13 18 -27 0q-13 18 -27 0q-13 18 -27 0q-13 18 -27 0q-13 18 -27 0Q-27 -172 0 -224z" fill="url(#needle)" stroke="#14563c" stroke-width="3"/>
+<path d="M0 -270Q19 -218 38 -188q-9 18 -19 0q-9 18 -19 0q-9 18 -19 0q-9 18 -19 0Q-19 -218 0 -270z" fill="url(#needle)" stroke="#14563c" stroke-width="3"/>
+</g>
+<g id="bush">
+<ellipse cx="0" cy="4" rx="58" ry="11" fill="#1d4d1f" opacity=".3"/>
+<ellipse cx="0" cy="-22" rx="48" ry="28" fill="#1f6b34"/>
+<use href="#l1" transform="translate(-37 -25) rotate(16)"/>
+<use href="#l0" transform="translate(-4 -41) rotate(-28)"/>
+<use href="#l0" transform="translate(-31 -42) rotate(14)"/>
+<use href="#l1" transform="translate(20 -37) rotate(-26)"/>
+<use href="#l0" transform="translate(-9 -45) rotate(-14)"/>
+<use href="#l2" transform="translate(23 -14) rotate(-26)"/>
+<use href="#l2" transform="translate(30 -24) rotate(19)"/>
+<use href="#l0" transform="translate(-31 -40) rotate(-13)"/>
+<use href="#l1" transform="translate(-30 -28) rotate(-12)"/>
+<use href="#l0" transform="translate(-20 -43) rotate(14)"/>
+<use href="#l2" transform="translate(-7 0) rotate(-16)"/>
+<use href="#l0" transform="translate(-13 -42) rotate(10)"/>
+<use href="#l2" transform="translate(32 -9) rotate(0)"/>
+<use href="#l2" transform="translate(44 -17) rotate(-19)"/>
+<use href="#l2" transform="translate(18 -5) rotate(-18)"/>
+<use href="#l2" transform="translate(43 -24) rotate(-12)"/>
+<use href="#l2" transform="translate(-7 -14) rotate(11)"/>
+<use href="#l0" transform="translate(-16 -43) rotate(-5)"/>
+<use href="#l1" transform="translate(-14 -23) rotate(25)"/>
+<use href="#l2" transform="translate(42 -29) rotate(1)"/>
+<use href="#l2" transform="translate(32 -18) rotate(-11)"/>
+<use href="#l2" transform="translate(14 -21) rotate(20)"/>
+<use href="#l2" transform="translate(-4 -15) rotate(4)"/>
+<use href="#l0" transform="translate(11 -41) rotate(-26)"/>
+<use href="#l2" transform="translate(30 -11) rotate(4)"/>
+<use href="#l2" transform="translate(-13 -10) rotate(-23)"/>
+<use href="#l2" transform="translate(-8 0) rotate(-27)"/>
+<use href="#l2" transform="translate(-21 -3) rotate(-24)"/>
+<use href="#l0" transform="translate(-7 -49) rotate(-11)"/>
+<use href="#l1" transform="translate(-11 -19) rotate(-22)"/>
+<use href="#l2" transform="translate(-5 -12) rotate(24)"/>
+<use href="#l2" transform="translate(28 -22) rotate(29)"/>
+<use href="#l2" transform="translate(22 -3) rotate(19)"/>
+<use href="#l1" transform="translate(-6 -29) rotate(-5)"/>
+<use href="#l1" transform="translate(-3 -26) rotate(21)"/>
+<use href="#l1" transform="translate(-31 -30) rotate(-9)"/>
+<use href="#l0" transform="translate(-41 -33) rotate(-2)"/>
+<use href="#l2" transform="translate(-12 -8) rotate(9)"/>
+<use href="#l0" transform="translate(-3 -48) rotate(-29)"/>
+<use href="#l1" transform="translate(24 -45) rotate(16)"/>
+<use href="#l0" transform="translate(-41 -33) rotate(22)"/>
+<use href="#l1" transform="translate(-31 -30) rotate(4)"/>
+<use href="#l1" transform="translate(-32 -13) rotate(21)"/>
+<use href="#l2" transform="translate(10 -4) rotate(12)"/>
+<use href="#l0" transform="translate(-27 -23) rotate(2)"/>
+<use href="#l0" transform="translate(-19 -38) rotate(-13)"/>
+<use href="#l2" transform="translate(19 -5) rotate(-25)"/>
+<use href="#l0" transform="translate(-37 -28) rotate(-21)"/>
+<use href="#l2" transform="translate(2 -3) rotate(23)"/>
+<use href="#l0" transform="translate(-12 -43) rotate(-14)"/>
+<use href="#l2" transform="translate(-29 -7) rotate(-28)"/>
+<use href="#l2" transform="translate(5 -10) rotate(-3)"/>
+<use href="#l2" transform="translate(32 -11) rotate(-2)"/>
+<use href="#l1" transform="translate(0 -28) rotate(-14)"/>
+<use href="#l2" transform="translate(12 -14) rotate(13)"/>
+</g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<use href="#cloud" x="50" y="80" opacity="1"/>
+<use href="#cloud" x="330" y="190" opacity=".8"/>
+<use href="#cloud" x="1120" y="55" opacity=".95"/>
+<use href="#cloud" x="1390" y="200" opacity=".8"/>
+<use href="#cedar" transform="translate(0 471) scale(.51)" opacity=".8"/>
+<use href="#cedar" transform="translate(62 459) scale(.49)" opacity=".8"/>
+<use href="#cedar" transform="translate(124 480) scale(.57)" opacity=".8"/>
+<use href="#cedar" transform="translate(186 475) scale(.59)" opacity=".8"/>
+<use href="#cedar" transform="translate(248 473) scale(.47)" opacity=".8"/>
+<use href="#cedar" transform="translate(310 464) scale(.45)" opacity=".8"/>
+<use href="#cedar" transform="translate(372 462) scale(.55)" opacity=".8"/>
+<use href="#cedar" transform="translate(434 447) scale(.60)" opacity=".8"/>
+<use href="#cedar" transform="translate(496 449) scale(.60)" opacity=".8"/>
+<use href="#cedar" transform="translate(558 465) scale(.54)" opacity=".8"/>
+<use href="#cedar" transform="translate(620 465) scale(.56)" opacity=".8"/>
+<use href="#cedar" transform="translate(682 444) scale(.52)" opacity=".8"/>
+<use href="#cedar" transform="translate(744 470) scale(.48)" opacity=".8"/>
+<use href="#cedar" transform="translate(806 468) scale(.58)" opacity=".8"/>
+<use href="#cedar" transform="translate(868 448) scale(.53)" opacity=".8"/>
+<use href="#cedar" transform="translate(930 468) scale(.45)" opacity=".8"/>
+<use href="#cedar" transform="translate(992 473) scale(.45)" opacity=".8"/>
+<use href="#cedar" transform="translate(1054 468) scale(.43)" opacity=".8"/>
+<use href="#cedar" transform="translate(1116 465) scale(.57)" opacity=".8"/>
+<use href="#cedar" transform="translate(1178 463) scale(.58)" opacity=".8"/>
+<use href="#cedar" transform="translate(1240 455) scale(.49)" opacity=".8"/>
+<use href="#cedar" transform="translate(1302 463) scale(.60)" opacity=".8"/>
+<use href="#cedar" transform="translate(1364 472) scale(.46)" opacity=".8"/>
+<use href="#cedar" transform="translate(1426 445) scale(.49)" opacity=".8"/>
+<use href="#cedar" transform="translate(1488 468) scale(.51)" opacity=".8"/>
+<use href="#cedar" transform="translate(1550 465) scale(.54)" opacity=".8"/>
+<path d="M0 462 h430 l14 130 h-458z" fill="url(#rock)"/>
+<path d="M25 492q8 58 -4 98" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M80 492q8 46 -4 86" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M135 492q8 33 -4 73" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M190 492q8 32 -4 72" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M245 492q8 60 -4 100" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M300 492q8 32 -4 72" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M355 492q8 55 -4 95" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M410 492q8 31 -4 71" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-8 440h446v34q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0z" fill="#5cb847"/><path d="M-8 440h446" stroke="#9be06a" stroke-width="9" stroke-linecap="round"/>
+<path d="M1180 478 h420 l14 130 h-448z" fill="url(#rock)"/>
+<path d="M1205 508q8 24 -4 64" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1260 508q8 22 -4 62" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1315 508q8 21 -4 61" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1370 508q8 58 -4 98" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1425 508q8 28 -4 68" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1480 508q8 40 -4 80" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1535 508q8 54 -4 94" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1590 508q8 59 -4 99" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1172 456h436v34q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0q-20 24 -40 0z" fill="#5cb847"/><path d="M1172 456h436" stroke="#9be06a" stroke-width="9" stroke-linecap="round"/>
+<use href="#oak" transform="translate(70 440) scale(.62)"/>
+<use href="#oak" transform="translate(300 438) scale(.5)"/>
+<use href="#oak" transform="translate(1290 456) scale(.5)"/>
+<use href="#oak" transform="translate(1520 454) scale(.66)"/>
+<path d="M0 590Q400 555 800 578T1600 582V900H0z" fill="url(#ground)"/>
+<path d="M0 590Q400 555 800 578T1600 582V900H0z" fill="url(#tri)"/>
+<path d="M735 760q65-12 130 0q10 30 60 62q55 40 75 78H600q30-45 85-80q42-30 50-60z" fill="#dfc08a"/>
+<use href="#tuft" transform="translate(1433 861) scale(0.88)"/>
+<use href="#tuft" transform="translate(95 632) scale(0.50)"/>
+<use href="#tuft" transform="translate(1221 865) scale(0.89)"/>
+<use href="#tuft" transform="translate(1399 761) scale(0.71)"/>
+<use href="#tuft" transform="translate(1350 822) scale(0.82)"/>
+<use href="#tuft" transform="translate(199 869) scale(0.89)"/>
+<use href="#tuft" transform="translate(1040 642) scale(0.52)"/>
+<use href="#tuft" transform="translate(1437 813) scale(0.80)"/>
+<use href="#tuft" transform="translate(865 691) scale(0.60)"/>
+<use href="#tuft" transform="translate(127 696) scale(0.61)"/>
+<use href="#tuft" transform="translate(1023 841) scale(0.85)"/>
+<use href="#tuft" transform="translate(1277 892) scale(0.93)"/>
+<use href="#tuft" transform="translate(874 661) scale(0.55)"/>
+<use href="#tuft" transform="translate(1281 818) scale(0.81)"/>
+<use href="#tuft" transform="translate(1495 787) scale(0.76)"/>
+<use href="#tuft" transform="translate(1577 693) scale(0.60)"/>
+<use href="#tuft" transform="translate(921 722) scale(0.65)"/>
+<use href="#tuft" transform="translate(284 652) scale(0.53)"/>
+<use href="#tuft" transform="translate(1350 676) scale(0.57)"/>
+<use href="#tuft" transform="translate(1000 683) scale(0.58)"/>
+<use href="#tuft" transform="translate(1199 864) scale(0.89)"/>
+<use href="#tuft" transform="translate(1526 680) scale(0.58)"/>
+<use href="#tuft" transform="translate(1014 777) scale(0.74)"/>
+<use href="#tuft" transform="translate(839 635) scale(0.50)"/>
+<use href="#tuft" transform="translate(89 704) scale(0.62)"/>
+<use href="#tuft" transform="translate(339 798) scale(0.78)"/>
+<use href="#tuft" transform="translate(805 713) scale(0.63)"/>
+<use href="#tuft" transform="translate(539 758) scale(0.71)"/>
+<use href="#tuft" transform="translate(505 633) scale(0.50)"/>
+<use href="#tuft" transform="translate(1350 827) scale(0.82)"/>
+<use href="#tuft" transform="translate(88 874) scale(0.90)"/>
+<use href="#tuft" transform="translate(501 857) scale(0.87)"/>
+<use href="#tuft" transform="translate(349 835) scale(0.84)"/>
+<use href="#tuft" transform="translate(1217 631) scale(0.50)"/>
+<use href="#tuft" transform="translate(332 789) scale(0.76)"/>
+<use href="#tuft" transform="translate(707 712) scale(0.63)"/>
+<use href="#tuft" transform="translate(1031 812) scale(0.80)"/>
+<use href="#tuft" transform="translate(1527 746) scale(0.69)"/>
+<use href="#tuft" transform="translate(1454 638) scale(0.51)"/>
+<use href="#tuft" transform="translate(1517 794) scale(0.77)"/>
+<use href="#tuft" transform="translate(1027 813) scale(0.80)"/>
+<use href="#tuft" transform="translate(398 650) scale(0.53)"/>
+<use href="#tuft" transform="translate(1394 626) scale(0.49)"/>
+<use href="#tuft" transform="translate(579 814) scale(0.80)"/>
+<use href="#tuft" transform="translate(878 712) scale(0.63)"/>
+<use href="#tuft" transform="translate(83 677) scale(0.57)"/>
+<use href="#tuft" transform="translate(294 608) scale(0.46)"/>
+<use href="#tuft" transform="translate(352 708) scale(0.63)"/>
+<use href="#tuft" transform="translate(825 643) scale(0.52)"/>
+<use href="#tuft" transform="translate(408 680) scale(0.58)"/>
+<use href="#tuft" transform="translate(918 653) scale(0.53)"/>
+<use href="#tuft" transform="translate(1375 677) scale(0.57)"/>
+<use href="#tuft" transform="translate(508 683) scale(0.58)"/>
+<use href="#tuft" transform="translate(187 887) scale(0.92)"/>
+<use href="#tuft" transform="translate(1238 893) scale(0.93)"/>
+<use href="#tuft" transform="translate(1146 625) scale(0.49)"/>
+<use href="#tuft" transform="translate(1283 743) scale(0.68)"/>
+<use href="#tuft" transform="translate(1205 829) scale(0.83)"/>
+<use href="#tuft" transform="translate(44 855) scale(0.87)"/>
+<use href="#tuft" transform="translate(172 687) scale(0.59)"/>
+<use href="#tuft" transform="translate(1133 633) scale(0.50)"/>
+<use href="#tuft" transform="translate(176 830) scale(0.83)"/>
+<use href="#tuft" transform="translate(344 793) scale(0.77)"/>
+<use href="#tuft" transform="translate(10 740) scale(0.68)"/>
+<use href="#tuft" transform="translate(284 882) scale(0.92)"/>
+<use href="#tuft" transform="translate(133 875) scale(0.90)"/>
+<use href="#tuft" transform="translate(1547 863) scale(0.88)"/>
+<use href="#tuft" transform="translate(539 811) scale(0.80)"/>
+<use href="#tuft" transform="translate(282 704) scale(0.62)"/>
+<use href="#tuft" transform="translate(1355 809) scale(0.79)"/>
+<use href="#tuft" transform="translate(870 609) scale(0.46)"/>
+<use href="#tuft" transform="translate(978 634) scale(0.50)"/>
+<use href="#tuft" transform="translate(1000 825) scale(0.82)"/>
+<use href="#tuft" transform="translate(1329 884) scale(0.92)"/>
+<use href="#tuft" transform="translate(167 725) scale(0.65)"/>
+<use href="#tuft" transform="translate(1339 872) scale(0.90)"/>
+<use href="#tuft" transform="translate(1464 848) scale(0.86)"/>
+<use href="#tuft" transform="translate(1597 701) scale(0.61)"/>
+<use href="#tuft" transform="translate(56 729) scale(0.66)"/>
+<use href="#tuft" transform="translate(1543 752) scale(0.70)"/>
+<use href="#tuft" transform="translate(998 649) scale(0.53)"/>
+<use href="#tuft" transform="translate(1147 667) scale(0.56)"/>
+<use href="#tuft" transform="translate(1274 704) scale(0.62)"/>
+<use href="#tuft" transform="translate(389 800) scale(0.78)"/>
+<use href="#tuft" transform="translate(20 766) scale(0.72)"/>
+<use href="#tuft" transform="translate(604 741) scale(0.68)"/>
+<use href="#tuft" transform="translate(405 881) scale(0.91)"/>
+<use href="#tuft" transform="translate(1373 845) scale(0.85)"/>
+<use href="#tuft" transform="translate(453 721) scale(0.65)"/>
+<use href="#tuft" transform="translate(291 626) scale(0.49)"/>
+<use href="#tuft" transform="translate(357 711) scale(0.63)"/>
+<use href="#tuft" transform="translate(1227 853) scale(0.87)"/>
+<use href="#tuft" transform="translate(48 664) scale(0.55)"/>
+<use href="#tuft" transform="translate(1434 751) scale(0.70)"/>
+<use href="#tuft" transform="translate(156 830) scale(0.83)"/>
+<use href="#tuft" transform="translate(920 647) scale(0.52)"/>
+<use href="#tuft" transform="translate(839 691) scale(0.60)"/>
+<use href="#tuft" transform="translate(111 745) scale(0.69)"/>
+<use href="#tuft" transform="translate(342 839) scale(0.84)"/>
+<use href="#tuft" transform="translate(341 655) scale(0.54)"/>
+<use href="#tuft" transform="translate(392 648) scale(0.53)"/>
+<use href="#tuft" transform="translate(179 874) scale(0.90)"/>
+<use href="#tuft" transform="translate(540 824) scale(0.82)"/>
+<use href="#tuft" transform="translate(706 702) scale(0.62)"/>
+<use href="#tuft" transform="translate(1022 771) scale(0.73)"/>
+<use href="#tuft" transform="translate(214 697) scale(0.61)"/>
+<use href="#tuft" transform="translate(1300 689) scale(0.59)"/>
+<use href="#tuft" transform="translate(1272 769) scale(0.73)"/>
+<use href="#tuft" transform="translate(250 838) scale(0.84)"/>
+<use href="#tuft" transform="translate(1093 690) scale(0.60)"/>
+<use href="#tuft" transform="translate(505 845) scale(0.85)"/>
+<use href="#tuft" transform="translate(1420 766) scale(0.72)"/>
+<use href="#tuft" transform="translate(1582 612) scale(0.47)"/>
+<use href="#tuft" transform="translate(1190 884) scale(0.92)"/>
+<use href="#tuft" transform="translate(441 743) scale(0.68)"/>
+<use href="#tuft" transform="translate(22 817) scale(0.81)"/>
+<use href="#tuft" transform="translate(1260 859) scale(0.88)"/>
+<use href="#tuft" transform="translate(1529 626) scale(0.49)"/>
+<use href="#tuft" transform="translate(7 654) scale(0.54)"/>
+<use href="#tuft" transform="translate(1426 883) scale(0.92)"/>
+<use href="#tuft" transform="translate(314 686) scale(0.59)"/>
+<use href="#tuft" transform="translate(449 878) scale(0.91)"/>
+<use href="#tuft" transform="translate(0 678) scale(0.58)"/>
+<use href="#tuft" transform="translate(785 631) scale(0.50)"/>
+<use href="#tuft" transform="translate(1197 878) scale(0.91)"/>
+<use href="#tuft" transform="translate(735 738) scale(0.68)"/>
+<use href="#tuft" transform="translate(1551 818) scale(0.81)"/>
+<use href="#tuft" transform="translate(1368 854) scale(0.87)"/>
+<use href="#tuft" transform="translate(904 712) scale(0.63)"/>
+<use href="#tuft" transform="translate(1030 732) scale(0.67)"/>
+<use href="#tuft" transform="translate(98 628) scale(0.49)"/>
+<use href="#tuft" transform="translate(1056 793) scale(0.77)"/>
+<use href="#tuft" transform="translate(1086 771) scale(0.73)"/>
+<use href="#tuft" transform="translate(1293 874) scale(0.90)"/>
+<use href="#tuft" transform="translate(84 748) scale(0.69)"/>
+<use href="#tuft" transform="translate(274 855) scale(0.87)"/>
+<use href="#tuft" transform="translate(1462 768) scale(0.73)"/>
+<use href="#tuft" transform="translate(72 760) scale(0.71)"/>
+<use href="#tuft" transform="translate(1572 668) scale(0.56)"/>
+<use href="#tuft" transform="translate(464 850) scale(0.86)"/>
+<use href="#tuft" transform="translate(1123 710) scale(0.63)"/>
+<use href="#tuft" transform="translate(695 636) scale(0.51)"/>
+<use href="#tuft" transform="translate(1254 624) scale(0.49)"/>
+<use href="#tuft" transform="translate(1105 706) scale(0.62)"/>
+<use href="#tuft" transform="translate(1377 777) scale(0.74)"/>
+<use href="#tuft" transform="translate(566 732) scale(0.67)"/>
+<use href="#tuft" transform="translate(497 746) scale(0.69)"/>
+<use href="#tuft" transform="translate(584 758) scale(0.71)"/>
+<use href="#tuft" transform="translate(38 761) scale(0.71)"/>
+<use href="#bush" transform="translate(215 640) scale(.9)"/>
+<use href="#bush" transform="translate(1400 645) scale(.9)"/>
+<use href="#cedar" transform="translate(45 650) scale(1.1)"/>
+<use href="#cedar" transform="translate(1565 655) scale(1.1)"/>
+<use href="#cedar" transform="translate(300 650) scale(1)"/>
+<use href="#cedar" transform="translate(1315 645) scale(1)"/>
+<use href="#oak" transform="translate(140 735) scale(1.15)"/>
+<use href="#apple" transform="translate(88 556) scale(1)"/>
+<use href="#apple" transform="translate(196 566) scale(1)"/>
+<use href="#apple" transform="translate(150 500) scale(1)"/>
+<use href="#oak" transform="translate(405 725) scale(.9)"/>
+<use href="#oak" transform="translate(1225 720) scale(.95)"/>
+<use href="#oak" transform="translate(1480 740) scale(1.15)"/>
+<use href="#apple" transform="translate(1428 561) scale(1)"/>
+<use href="#apple" transform="translate(1536 571) scale(1)"/>
+<use href="#apple" transform="translate(1490 505) scale(1)"/>
+<use href="#bush" transform="translate(40 830) scale(1.1)"/>
+<use href="#bush" transform="translate(1565 835) scale(1.1)"/>
+<use href="#bush" transform="translate(520 700) scale(.7)"/>
+<use href="#bush" transform="translate(1100 700) scale(.7)"/>
+<use href="#weed" transform="translate(250 800) scale(1)"/>
+<use href="#weed" transform="translate(540 790) scale(1)"/>
+<use href="#weed" transform="translate(1070 845) scale(1)"/>
+<use href="#weed" transform="translate(1350 795) scale(1)"/>
+<use href="#weed" transform="translate(90 880) scale(1)"/>
+<use href="#weed" transform="translate(1500 880) scale(1)"/>
+<use href="#weed" transform="translate(330 870) scale(1)"/>
+<use href="#flower" transform="translate(290 775)" color="#fff"/>
+<use href="#flower" transform="translate(325 805)" color="#fff"/>
+<use href="#flower" transform="translate(270 825)" color="#fff"/>
+<use href="#flower" transform="translate(450 830)" color="#ff7b9c"/>
+<use href="#flower" transform="translate(485 805)" color="#ff7b9c"/>
+<use href="#flower" transform="translate(1125 800)" color="#ffa62b"/>
+<use href="#flower" transform="translate(1160 828)" color="#ffa62b"/>
+<use href="#flower" transform="translate(1300 850)" color="#fff"/>
+<use href="#flower" transform="translate(1335 828)" color="#fff"/>
+<use href="#flower" transform="translate(1440 815)" color="#ff7b9c"/>
+<use href="#flower" transform="translate(160 848)" color="#ffa62b"/>
+<use href="#flower" transform="translate(570 865)" color="#fff"/>
+</svg>
