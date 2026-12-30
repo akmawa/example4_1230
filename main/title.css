@@ -2,7 +2,7 @@
    이 파일과 index.html의 "제목" 칸만 고쳐요. 지금은 로고 그림이에요. */
 /* --grow: 로고를 키우는 값. 문구가 그만큼 내려가요.
    --head: 캐릭터 그림 위쪽의 빈 부분. 문구가 이만큼은 겹쳐 들어가도 캐릭터를 가리지 않아요 */
-.title { --grow: clamp(30px, 9.3vh, 100px); --head: calc(min(23vw, 40vh, 290px) * .17); margin-bottom: calc(var(--head) * -1); text-align: center; }
+.title { --grow: clamp(30px, 12vh - 31px, 100px); --head: calc(min(23vw, 40vh, 290px) * .11); margin-bottom: calc(var(--head) * -1); text-align: center; }
 /* 로고는 제목 칸의 위아래 여백까지 채워요 */
 .title h1 { position: relative; height: calc(clamp(27px, 5.2vw, 62px) * 1.25 + 24px + var(--grow)); }
 .title h1 img { position: absolute; left: 50%; bottom: -20px; width: auto; height: calc(100% + 5vh + 12px); transform: translateX(-50%); }
