@@ -1,17 +1,16 @@
 /* ============ 제목 담당: 영인 ============
-   이 파일과 index.html의 "제목" 칸만 고쳐요. 지금은 노란 리본이에요. */
-.title { text-align: center; }
-.title h1 { position: relative; width: max-content; max-width: calc(100vw - 70px); margin: 0 auto; padding: 10px 52px 14px; border-radius: 12px; background: var(--yellow); font-size: clamp(27px, 5.2vw, 62px); line-height: 1.25; box-shadow: 0 8px 18px rgba(10, 60, 80, .3); }
-/* 리본 꼬리 */
-.title h1::before, .title h1::after { content: ""; position: absolute; z-index: -1; top: 18px; width: 58px; height: 100%; background: #d99a14; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%); }
-.title h1::before { left: -38px; }
-.title h1::after { right: -38px; transform: scaleX(-1); }
-.title p { width: max-content; max-width: 100%; margin: 28px auto 0; padding: 3px 22px 5px; border-radius: 999px; background: var(--cream); font-size: clamp(18px, 2vw, 24px); }
+   이 파일과 index.html의 "제목" 칸만 고쳐요. 지금은 로고 그림이에요. */
+/* --grow: 로고를 키우는 값. 문구가 그만큼 내려가요.
+   --head: 캐릭터 그림 위쪽의 빈 부분. 문구가 이만큼은 겹쳐 들어가도 캐릭터를 가리지 않아요 */
+.title { --grow: clamp(30px, 9.3vh, 100px); --head: calc(min(23vw, 40vh, 290px) * .17); margin-bottom: calc(var(--head) * -1); text-align: center; }
+/* 로고는 제목 칸의 위아래 여백까지 채워요 */
+.title h1 { position: relative; height: calc(clamp(27px, 5.2vw, 62px) * 1.25 + 24px + var(--grow)); }
+.title h1 img { position: absolute; left: 50%; bottom: -20px; width: auto; height: calc(100% + 5vh + 12px); transform: translateX(-50%); }
+.title p { width: max-content; max-width: 100%; margin: 28px auto 0; padding: 2px 18px 4px; border-radius: 999px; background: var(--cream); font-size: clamp(16px, 1.7vw, 20px); }
 
 @media (max-width: 600px) {
-  .title h1 { padding: 8px 20px 11px; }
-  .title h1::before, .title h1::after { width: 38px; top: 11px; }
-  .title h1::before { left: -20px; }
-  .title h1::after { right: -20px; }
+  .title { --grow: 50px; --head: 14px; }
+  .title h1 { height: calc(clamp(27px, 5.2vw, 62px) * 1.25 + 19px + var(--grow)); }
+  .title h1 img { bottom: -13px; height: calc(100% + 7vh + 5px); }
   .title p { margin-top: 20px; }
 }
