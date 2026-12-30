@@ -1,0 +1,43 @@
+/* ============ 자기소개 카드 담당: 성진 ============
+   이 파일과 index.html의 "자기소개 카드" 칸만 고쳐요.
+   .card.empty 는 아직 아무 집도 누르지 않았을 때의 모습이에요. */
+.card { --theme: #8fb8dc; position: relative; display: flex; flex-direction: column; align-items: center; padding: 44px 20px 24px; border-radius: 48px / 40px; background: linear-gradient(var(--theme) 130px, var(--cream) 130px); box-shadow: 0 10px 24px rgba(10, 70, 60, .3); }
+.card img { display: block; width: 170px; aspect-ratio: 1; object-fit: cover; border: 6px solid #fff; border-radius: 46%; background: #fffcee; }
+.card h2 { position: absolute; top: -18px; left: 16px; padding: 4px 24px 6px; border-radius: 50px / 24px; background: #1d4378; color: #fffbe6; font-size: 25px; transform: rotate(-4deg); }
+.card p { margin-top: 14px; color: #7a4a20; text-align: center; }
+
+/* 취미와 장래희망 */
+.about { display: none; width: 100%; margin: 16px 0 0; }
+.about dt { width: max-content; padding: 0 12px 1px; border-radius: 20px; background: #16852a; color: #fff; font-size: 15px; }
+.about dd { margin: 3px 4px 12px; }
+
+.go { margin-top: 8px; padding: 8px 26px 10px; border-radius: 50px / 24px; background: #f5b400; color: #3a2829; font-size: 20px; text-decoration: none; box-shadow: 0 5px 0 #b98500; transition: transform .1s, box-shadow .1s; }
+.go:hover { background: #ffc62b; }
+.go:active { transform: translateY(5px); box-shadow: none; }
+.go:focus-visible { outline-color: #1d4378; }
+
+/* 고른 주민에 맞춰 색과 내용을 바꿔요 */
+.card:has(.go[href^="yumin/"]) { --theme: #e79a8c; }
+.card:has(.go[href^="jumin/"]) { --theme: #a9d67c; }
+.card:has(.go[href^="Youngin/"]) { --theme: #f4b6c8; }
+.card:has(.go[href^="spring/"]) .about-spring,
+.card:has(.go[href^="yumin/"]) .about-yumin,
+.card:has(.go[href^="jumin/"]) .about-jumin,
+.card:has(.go[href^="Youngin/"]) .about-youngin { display: block; }
+/* 한마디가 장래희망과 같은 주민은 한마디를 숨겨요 */
+.card:has(.go:is([href^="spring/"], [href^="yumin/"], [href^="jumin/"])) p { display: none; }
+
+.card.empty { background: var(--cream); }
+.card.empty img, .card.empty .go { display: none; }
+
+@media (max-width: 1120px) {
+  .card { width: 100%; max-width: 620px; min-height: 168px; justify-self: center; margin-top: 18px; display: grid; grid-template-columns: 124px 1fr; column-gap: 18px; align-items: center; padding: 34px 18px 20px; background: linear-gradient(90deg, var(--theme) 84px, var(--cream) 84px); }
+  .card img { grid-row: 1 / span 3; width: 124px; }
+  .card p, .about, .go { grid-column: 2; }
+  .card p { margin: 0; text-align: left; }
+  .about { margin: 0; }
+  .about dd { margin-bottom: 8px; }
+  .go { justify-self: start; margin-bottom: 5px; }
+  .card.empty { grid-template-columns: 1fr; }
+  .card.empty p { grid-column: 1; text-align: center; }
+}
