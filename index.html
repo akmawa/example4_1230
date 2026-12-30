@@ -3,58 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>팀원 인사</title>
-  <style>
-    @font-face {
-      font-family: "NanumSquareRound";
-      font-weight: 400 700;
-      font-display: swap;
-      src: url("spring/fonts/NanumSquareRoundB.woff2") format("woff2");
-    }
-
-    @font-face {
-      font-family: "NanumSquareRound";
-      font-weight: 800;
-      font-display: swap;
-      src: url("spring/fonts/NanumSquareRoundEB.woff2") format("woff2");
-    }
-
-    body {
-      font-family: "NanumSquareRound", "Malgun Gothic", sans-serif;
-    }
-
-    /* 동물의 숲 배경: 스크롤해도 화면에 고정된다 */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: #69b04b url("spring/images/동물의숲-배경화면.jpg") center 82% / cover no-repeat;
-    }
-
-    main {
-      max-width: 420px;
-      margin: 12vh auto 0;
-      padding: 24px 32px;
-      border-radius: 32px;
-      color: #75614b;
-      background: #fffbe6;
-    }
-
-    a {
-      color: #1d4378;
-    }
-  </style>
+  <title>모한숲 주민들</title>
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
   <main>
-  <h1>팀원 인사</h1>
-  <ul>
-    <li><a href="spring/insa.html">정성진 (spring)</a></li>
-    <li><a href="yumin/insa.html">yumin</a></li>
-    <li><a href="jumin/insa.html">김주민 (jumin)</a></li>
-    <li><a href="Youngin/insa.html">영인 (Youngin)</a></li>
-  </ul>
+    <h1>모한숲 주민들</h1>
+    <ul class="cards">
+      <li class="card spring">
+        <h2>정성진</h2>
+        <div class="face"><img src="spring/images/robo.png" alt="푸른 늑대 로보"></div>
+        <dl>
+          <dt>취미</dt>
+          <dd>게임, 축구, 농구</dd>
+          <dt>장래희망</dt>
+          <dd>작은 와인 스토어를 운영하는 재즈바 사장</dd>
+        </dl>
+        <a href="spring/insa.html" aria-label="정성진의 집 놀러 가기">집 놀러 가기</a>
+      </li>
+      <li class="card yumin">
+        <h2>유민</h2>
+        <div class="face"><img src="yumin/그림/유민_카드.webp" alt="긴 머리에 빨간 목도리를 한 개구리"></div>
+        <dl>
+          <dt>취미</dt>
+          <dd>숨쉬기</dd>
+          <dt>장래희망</dt>
+          <dd>세상을 누비는 멋쟁이 개구리</dd>
+        </dl>
+        <a href="yumin/insa.html" aria-label="유민의 집 놀러 가기">집 놀러 가기</a>
+      </li>
+      <li class="card jumin">
+        <h2>김주민</h2>
+        <div class="face"><img src="images/kyle.png" alt="초록 개구리 카일"></div>
+        <dl>
+          <dt>취미</dt>
+          <dd>맛집탐방, 풋살, 롤</dd>
+          <dt>장래희망</dt>
+          <dd>낚시하러 여기저기 다니는 한량</dd>
+        </dl>
+        <a href="jumin/insa.html" aria-label="김주민의 집 놀러 가기">집 놀러 가기</a>
+      </li>
+      <li class="card youngin">
+        <h2>영인</h2>
+        <div class="face"><img src="Youngin/character.png" alt="분홍색 강아지"></div>
+        <dl>
+          <dt>취미</dt>
+          <dd>여행 다니기, 노래 듣기, 야구 경기 관람</dd>
+          <dt>장래희망</dt>
+          <dd class="empty">아직 적지 않았어요</dd>
+        </dl>
+        <a href="Youngin/insa.html" aria-label="영인의 집 놀러 가기">집 놀러 가기</a>
+      </li>
+    </ul>
   </main>
 </body>
 </html>
