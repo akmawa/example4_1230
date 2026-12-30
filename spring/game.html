@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로보의 집 둘러보기 | 정성진입니다</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body class="game">
+  <header class="game-bar">
+    <a href="insa.html">나가기</a>
+    <h1>로보의 집</h1>
+    <p id="progress" aria-live="polite">발견 0/5</p>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage" id="stage">
+      <img class="stage-room" src="images/game-room.jpg" alt="로보의 집 내부. 냉장고, 주전자, 타자기, 턴테이블, 공이 놓여 있다">
+      <img class="balls" src="images/balls.svg" alt="">
+      <div class="player" id="player"><img src="images/robo.png" alt="로보"></div>
+    </div>
+  </main>
+
+  <p class="help">방향키·WASD로 이동, 스페이스로 살펴보기. 바닥이나 사물을 누르면 로보가 걸어갑니다.</p>
+
+  <div class="game-dialog dialog" id="dialog" role="dialog" aria-labelledby="dialog-title" tabindex="-1" hidden>
+    <h2 class="name-tag" id="dialog-title"></h2>
+    <img id="dialog-photo" alt="" hidden>
+    <div id="dialog-body"></div>
+    <button type="button" id="dialog-close">닫기</button>
+  </div>
+
+  <noscript><p class="help">게임을 하려면 자바스크립트가 필요합니다. <a href="insa.html">자기소개 페이지</a>에서 같은 내용을 볼 수 있습니다.</p></noscript>
+  <script src="game.js"></script>
+</body>
+</html>
