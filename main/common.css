@@ -1,0 +1,48 @@
+/* 같이 쓰는 틀: 색, 글꼴, 자리. 고치기 전에 팀원에게 먼저 말해요 */
+:root {
+  --cream: #fff8e1;
+  --ink: #4b2e18;
+  --yellow: #ffd23c;
+  --red: #d63d28;
+  --font: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 19px/1.5 var(--font); word-break: keep-all; }
+h1, h2, p, ul { margin: 0; padding: 0; font-weight: 400; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 4px solid #fff; outline-offset: 3px; border-radius: 18px; }
+
+/* 히어로: 제목 → 캐릭터 → 버튼 */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 100vh; min-height: 100svh; padding: 5vh 20px 4vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
+}
+/* 네 캐릭터 */
+.friends { display: flex; justify-content: center; align-items: flex-end; margin-top: auto; }
+.friend { display: block; width: min(23vw, 40vh, 290px); text-align: center; color: inherit; text-decoration: none; }
+.friend img { display: block; width: 116%; margin: 0 -8% -3%; transform-origin: 50% 95%; transition: transform .2s; filter: drop-shadow(0 12px 6px rgba(15, 70, 25, .3)); }
+.friend span { position: relative; display: inline-block; padding: 1px 18px 3px; border-radius: 999px; background: var(--cream); font-size: 21px; }
+.friend:hover img { transform: translateY(-10px) rotate(-2deg); }
+.friend:hover span { background: var(--yellow); }
+.start { padding: 11px 38px 14px; border-radius: 999px; background: var(--red); color: #fff; font-size: 24px; text-decoration: none; box-shadow: 0 6px 0 #96230f; }
+.start:hover { background: #c2321e; }
+.start:active { transform: translateY(6px); box-shadow: none; }
+
+/* 지도 화면: 주민 목록 | 지도 | 카드 */
+.forest { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 216px minmax(0, 1fr) 270px; align-items: center; gap: 22px; padding: 34px 24px; }
+
+@media (max-width: 1120px) {
+  .forest { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 14px; padding: 20px 12px; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 7vh 10px 5vh; }
+  .friends { flex-wrap: wrap; row-gap: 14px; max-width: 350px; }
+  .friend { width: min(42vw, 23vh); }
+  .friend img { width: 100%; margin: 0 0 -3%; }
+  .friend span { font-size: 18px; }
+  .start { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }

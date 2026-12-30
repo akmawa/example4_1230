@@ -1,0 +1,41 @@
+/* ============ 지도 담당: 유민 ============
+   이 파일, main/map.js, index.html의 "지도" 칸을 고쳐요. */
+
+/* 왼쪽: 주민 목록 */
+.people { background: #249487; border-radius: 40px; padding: 18px 16px 20px; }
+.people h2 { width: max-content; margin: -38px auto 12px; padding: 4px 24px; border-radius: 999px; background: #146b62; color: #fff; font-size: 21px; }
+.people ul { display: grid; gap: 8px; }
+.person { width: 100%; display: flex; align-items: center; gap: 12px; padding: 5px 10px 5px 6px; border-radius: 999px; color: #fff; text-align: left; transition: background .15s; }
+.person img { width: 62px; height: 62px; border-radius: 50%; background: #a5e6d6; object-fit: cover; }
+.person:hover { background: #37a99b; }
+.person.on { background: var(--yellow); color: var(--ink); }
+
+/* 가운데: 지도 */
+.map { position: relative; justify-self: center; width: min(100%, calc((100svh - 70px) * 1.2987)); }
+.map > svg { display: block; width: 100%; overflow: visible; }
+.home { position: absolute; width: 15%; aspect-ratio: 1; transform: translate(-50%, -62%); }
+.home svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 3px rgba(10, 60, 30, .4)); transition: transform .18s; transform-origin: 50% 90%; }
+.home:hover svg { transform: scale(1.1); }
+.home .name { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -30%); padding: 1px 14px 2px; border-radius: 999px; background: var(--cream); white-space: nowrap; font-size: 18px; box-shadow: 0 3px 8px rgba(10, 60, 30, .35); }
+/* 집을 누르면 튀어나오는 얼굴 */
+.home .face { position: absolute; left: 50%; bottom: 46%; width: 108%; aspect-ratio: 1; margin-left: -54%; border-radius: 50%; border: 5px solid var(--cream); background: #a5e6d6; object-fit: cover; box-shadow: 0 8px 18px rgba(10, 60, 30, .45); transform: translateY(50%) scale(0); transition: transform .32s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.home.on { z-index: 3; }
+.home.on .face { transform: none; }
+.home.on .name { background: var(--yellow); }
+.school-name { position: absolute; left: 50%; top: 56.5%; transform: translate(-50%, -50%); padding: 1px 14px 2px; border-radius: 999px; background: #2f4d74; color: #fff; font-size: 17px; }
+
+@media (max-width: 1120px) {
+  .people { width: 100%; max-width: 620px; justify-self: center; padding: 10px; border-radius: 30px; }
+  .people h2 { display: none; }
+  .people ul { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .person { flex-direction: column; gap: 2px; padding: 5px 2px 6px; border-radius: 22px; font-size: 16px; }
+  .person img { width: 54px; height: 54px; }
+  .map { width: min(100%, 760px, max(330px, (100svh - 350px) * 1.2987)); }
+}
+@media (max-width: 600px) {
+  .map { width: calc(100% + 12px); margin: 0 -6px; }
+  .home { width: 19%; }
+  .home .name { font-size: 14px; padding: 0 9px 1px; }
+  .home .face { border-width: 3px; }
+  .school-name { font-size: 13px; padding: 0 9px 1px; }
+}

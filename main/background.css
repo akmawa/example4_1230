@@ -1,0 +1,23 @@
+/* ============ 배경 담당: 주민 ============
+   이 파일과 index.html의 "배경" 칸만 고쳐요. 지금은 간단한 하늘과 언덕이에요.
+   사진을 쓰려면 main/그림에 넣고 .background 에 background: url("그림/파일이름") center / cover; 를 적어요 */
+
+/* 첫 화면 배경 */
+.background { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(#1493de, #7fd6f5 62%); }
+.sun { position: absolute; right: 9%; top: 9%; width: 110px; aspect-ratio: 1; border-radius: 50%; background: #ffe066; box-shadow: 0 0 0 20px rgba(255, 224, 102, .3); }
+.cloud { position: absolute; width: 210px; height: 58px; border-radius: 999px; background: #fff; }
+.cloud::before { content: ""; position: absolute; left: 42px; bottom: 18px; width: 108px; height: 82px; border-radius: 999px; background: inherit; }
+.cloud-1 { left: 5%; top: 20%; }
+.cloud-2 { right: 17%; top: 37%; transform: scale(.7); }
+.hill { position: absolute; border-radius: 50%; }
+.hill-back { left: -15%; right: 25%; bottom: -30%; height: 75%; background: #59bd4c; }
+.hill-front { left: -20%; right: -20%; bottom: -42%; height: 78%; background: #379f41; }
+
+/* 지도 화면 배경 (바다) */
+.forest { background: radial-gradient(circle, #54cabb 9px, transparent 10px) 0 0 / 64px 64px, radial-gradient(circle, #54cabb 9px, transparent 10px) 32px 32px / 64px 64px, #45bfb0; }
+
+@media (max-width: 600px) {
+  .sun { width: 64px; top: 4%; }
+  .cloud { scale: .55; }
+  .cloud-1 { left: -14%; }
+}
