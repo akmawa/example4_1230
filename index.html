@@ -4,8 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>팀원 인사</title>
+  <style>
+    @font-face {
+      font-family: "NanumSquareRound";
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("spring/fonts/NanumSquareRoundB.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "NanumSquareRound";
+      font-weight: 800;
+      font-display: swap;
+      src: url("spring/fonts/NanumSquareRoundEB.woff2") format("woff2");
+    }
+
+    body {
+      font-family: "NanumSquareRound", "Malgun Gothic", sans-serif;
+    }
+
+    /* 동물의 숲 배경: 스크롤해도 화면에 고정된다 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #69b04b url("spring/images/동물의숲-배경화면.jpg") center 82% / cover no-repeat;
+    }
+
+    main {
+      max-width: 420px;
+      margin: 12vh auto 0;
+      padding: 24px 32px;
+      border-radius: 32px;
+      color: #75614b;
+      background: #fffbe6;
+    }
+
+    a {
+      color: #1d4378;
+    }
+  </style>
 </head>
 <body>
+  <main>
   <h1>팀원 인사</h1>
   <ul>
     <li><a href="spring/insa.html">정성진 (spring)</a></li>
@@ -13,5 +55,6 @@
     <li><a href="jumin/insa.html">김주민 (jumin)</a></li>
     <li><a href="Youngin/insa.html">영인 (Youngin)</a></li>
   </ul>
+  </main>
 </body>
 </html>

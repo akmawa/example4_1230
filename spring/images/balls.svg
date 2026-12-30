@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 100">
+  <defs>
+    <radialGradient id="w" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e8e2d8"/><stop offset="1" stop-color="#9b8f86"/></radialGradient>
+    <radialGradient id="o" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f7a45c"/><stop offset=".6" stop-color="#dc6f2a"/><stop offset="1" stop-color="#8f3f14"/></radialGradient>
+    <clipPath id="c"><circle cx="50" cy="48" r="46"/></clipPath>
+  </defs>
+  <ellipse cx="90" cy="91" rx="80" ry="8" fill="#2a1010" opacity=".45"/>
+  <circle cx="128" cy="50" r="42" fill="url(#o)"/>
+  <path d="M87 42Q128 56 169 42M128 8Q120 50 128 92M100 19Q120 50 102 83M157 19Q138 50 155 83" fill="none" stroke="#3a1d10" stroke-width="2.5"/>
+  <circle cx="50" cy="48" r="46" fill="url(#w)"/>
+  <g clip-path="url(#c)" fill="#2b2b33" stroke="#2b2b33" stroke-width="2.5">
+    <path d="M50 32l16 12-6 18H40l-6-18ZM50 32V12M66 44l20-7M60 62l11 17M40 62L29 79M34 44l-20-7"/>
+    <path d="M36-2h28l-14 15ZM100 22v28L85 37ZM86 86l-26 12 11-19ZM14 86l26 12-11-19ZM0 22v28l15-13Z"/>
+  </g>
+</svg>
