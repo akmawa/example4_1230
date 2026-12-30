@@ -48,9 +48,48 @@
       min-height: 100vh;
       min-height: 100svh;
       padding: 24px clamp(20px, 6vw, 96px) 150px;
-      background: #f3c9bd url("House.png") center bottom / cover no-repeat;
+      background: #f3c9bd;
       overflow: hidden;
     }
+
+    /* 배경 방: 마우스를 따라 최대 14px 움직이므로 사방으로 20px 넉넉하게 깐다 */
+    .scene { position: absolute; inset: -20px; container-type: size; pointer-events: none; }
+    .room {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: max(100cqw, 100cqh * 2354 / 1366);
+      aspect-ratio: 2354 / 1366;
+      transform: translateX(-50%);
+      background: url("House.png") center / cover no-repeat;
+    }
+    .sun { position: absolute; inset: 0; width: 100%; height: 100%; animation: sunshine 9s ease-in-out infinite; }
+
+    .floaties { position: absolute; inset: 0; pointer-events: none; }
+    .floaties svg {
+      position: absolute;
+      left: var(--x);
+      bottom: var(--y);
+      width: var(--size);
+      height: var(--size);
+      opacity: 0;
+      animation: float-up var(--time) linear var(--delay) infinite;
+    }
+
+    @keyframes sunshine {
+      0%, 100% { opacity: .25; }
+      50% { opacity: 1; }
+    }
+    @keyframes float-up {
+      0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+      15% { opacity: .95; }
+      35% { transform: translate(12px, -90px) rotate(10deg); }
+      70% { transform: translate(-10px, -180px) rotate(-10deg); opacity: .8; }
+      100% { transform: translate(6px, -260px) rotate(6deg); opacity: 0; }
+    }
+
+    /* 글 카드와 링크는 모든 효과보다 앞에 둔다 */
+    .back, .hero-card { position: relative; z-index: 1; }
 
     .back {
       align-self: flex-start;
@@ -65,13 +104,25 @@
     .hero-card {
       width: min(100%, 430px);
       margin: auto 0;
-      padding: 40px;
+      padding: 32px 40px 36px;
       border-radius: 40px;
       background: rgb(255 252 239 / .84);
       box-shadow: 0 12px 32px rgb(120 60 60 / .2);
     }
+    .frame {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      margin-bottom: 14px;
+      border: 7px solid var(--pink);
+      border-radius: 50%;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    /* 원본 이미지에서 얼굴 부분만 액자 안에 보이도록 위치를 맞춘다 */
+    .frame img { position: absolute; top: 5%; left: -32.6%; width: 160%; height: auto; }
     .hero-card h1 { font-size: clamp(2.75rem, 6vw, 4rem); color: var(--pink-deep); }
-    .hero-card p { margin: 8px 0 28px; font-size: 1.25rem; }
+    .hero-card p { margin: 8px 0 22px; font-size: 1.25rem; }
 
     .call {
       padding: 14px 32px;
@@ -311,7 +362,9 @@
     /* ---------- 모바일 ---------- */
     @media (max-width: 760px) {
       .hero { padding-top: 16px; padding-bottom: 130px; }
-      .hero-card { margin: 32px 0 auto; padding: 28px; border-radius: 32px; }
+      .hero-card { margin: 24px 0 auto; padding: 24px 28px 28px; border-radius: 32px; }
+      .frame { width: 116px; height: 116px; border-width: 6px; margin-bottom: 10px; }
+      .floaties svg:nth-child(n + 7) { display: none; }
       .roller { width: 58px; height: 58px; bottom: 18px; }
       .roller.case { width: 68px; height: 68px; }
       .about .inner { grid-template-columns: minmax(0, 1fr); }
@@ -321,7 +374,23 @@
       .bubble h2 { font-size: 1.4rem; }
     }
 
+    /* 높이가 낮은 화면에서도 제목, 문구, 버튼이 한 화면에 들어오게 한다 */
+    @media (max-height: 700px) {
+      .hero-card { padding-block: 22px 26px; }
+      .hero-card h1 { font-size: 2.75rem; }
+      .hero-card p { margin: 4px 0 16px; }
+      .frame { width: 104px; height: 104px; border-width: 6px; margin-bottom: 8px; }
+    }
+    @media (max-height: 480px) and (orientation: landscape) {
+      .hero-card { display: grid; grid-template-columns: auto 1fr; column-gap: 24px; width: min(100%, 480px); margin-top: 14px; }
+      .frame { grid-row: 1 / 4; align-self: center; margin: 0; }
+      .call { justify-self: start; }
+      .floaties svg:nth-child(n + 7) { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .sun { animation: none; opacity: .6; }
+      .floaties { display: none; }
       dialog[open] .bubble { animation: none; }
       .zzz span { animation: none; opacity: 1; bottom: 14px; }
       .bar i { transition: none; }
@@ -332,9 +401,37 @@
 </head>
 <body>
   <header class="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="room">
+        <!-- 양쪽 창문에서 들어오는 햇빛 (좌표는 House.png 크기 기준) -->
+        <svg class="sun" viewBox="0 0 2354 1366">
+          <defs>
+            <linearGradient id="sun-right" gradientUnits="userSpaceOnUse" x1="2060" y1="450" x2="1250" y2="1250">
+              <stop stop-color="#fff6d0" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sun-left" gradientUnits="userSpaceOnUse" x1="110" y1="480" x2="950" y2="1250">
+              <stop stop-color="#fff6d0" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="sun-glow">
+              <stop stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="sun-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter>
+          </defs>
+          <g filter="url(#sun-blur)">
+            <path d="M2020 270L2130 700L1640 1330L900 1200Z" fill="url(#sun-right)"/>
+            <path d="M140 320L80 730L640 1330L1330 1180Z" fill="url(#sun-left)"/>
+          </g>
+          <ellipse cx="2085" cy="490" rx="230" ry="370" fill="url(#sun-glow)"/>
+          <ellipse cx="105" cy="500" rx="210" ry="350" fill="url(#sun-glow)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="floaties" aria-hidden="true"></div>
+
     <a class="back" href="../index.html">← 팀 페이지로 돌아가기</a>
 
     <div class="hero-card">
+      <div class="frame"><img src="character.png" width="496" height="516" alt="영인의 캐릭터 얼굴"></div>
       <h1>영인의 집</h1>
       <p>영인의 집에 오신 걸 환영합니다</p>
       <button class="call" type="button" aria-haspopup="dialog">주민 부르기</button>
@@ -664,10 +761,47 @@
       r.el.addEventListener('click', () => { r.vy = 760; });
     }
 
+    /* ---------- 떠오르는 하트와 반짝이 ---------- */
+    const HEART = 'M12 21C-4 10 4 0 12 7C20 0 28 10 12 21Z';
+    const SPARKLE = 'M12 0Q13.5 10.5 24 12Q13.5 13.5 12 24Q10.5 13.5 0 12Q10.5 10.5 12 0Z';
+    const FLOATY_COLORS = ['#f0689a', '#fffbe0', '#ffffff', '#ffe58a'];
+    $('.floaties').innerHTML = Array.from({ length: 16 }, (_, i) => {
+      const time = 9 + (i * 5) % 7;
+      const style = [
+        `--x: ${(4 + ((i * .618 + .3) % 1) * 90).toFixed(1)}%`,
+        `--y: ${2 + (i * 11) % 30}%`,
+        `--size: ${16 + (i * 7) % 13}px`,
+        `--time: ${time}s`,
+        `--delay: ${(-time * ((i * .37) % 1)).toFixed(1)}s`,
+      ].join(';');
+      return `<svg viewBox="0 0 24 24" style="${style}"><path d="${i % 2 ? SPARKLE : HEART}" fill="${FLOATY_COLORS[i % 4]}"/></svg>`;
+    }).join('');
+
+    /* ---------- 마우스를 따라 움직이는 배경 (모바일에서는 끔) ---------- */
+    const scene = $('.scene');
+    const parallaxOn = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
+    const SHIFT = 14; // .scene의 여유 20px보다 작아야 빈 공간이 생기지 않는다
+    const shift = { x: 0, y: 0, toX: 0, toY: 0 };
+    hero.addEventListener('mousemove', (event) => {
+      const box = hero.getBoundingClientRect();
+      shift.toX = (.5 - (event.clientX - box.left) / box.width) * 2 * SHIFT;
+      shift.toY = (.5 - (event.clientY - box.top) / box.height) * 2 * SHIFT;
+    });
+    hero.addEventListener('mouseleave', () => { shift.toX = shift.toY = 0; });
+
+    function moveScene(dt) {
+      const on = parallaxOn.matches && !reducedMotion.matches;
+      const ease = 1 - Math.exp(-dt * 4);
+      shift.x += ((on ? shift.toX : 0) - shift.x) * ease;
+      shift.y += ((on ? shift.toY : 0) - shift.y) * ease;
+      scene.style.transform = `translate(${shift.x.toFixed(2)}px, ${shift.y.toFixed(2)}px)`;
+    }
+
     let last = performance.now();
     function tick(now) {
       const dt = Math.min((now - last) / 1000, .04);
       last = now;
+      moveScene(dt);
       for (const r of rollers) {
         if (!reducedMotion.matches) {
           const dx = r.speed * dt;
