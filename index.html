@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="main/title.css">       <!-- 제목: 영인 -->
   <link rel="stylesheet" href="main/map.css">         <!-- 지도: 유민 -->
   <link rel="stylesheet" href="main/card.css">        <!-- 자기소개 카드: 성진 -->
+  <link rel="stylesheet" href="main/residents.css">   <!-- 주민 카드 네 장: 성진 -->
 </head>
 <body>
 
@@ -39,6 +40,57 @@
   <ul class="friends" id="friends"></ul>
   <a class="start" href="#forest">숲 구경하기</a>
 </header>
+
+<!-- ==================== 주민 카드 네 장: 성진 (main/residents.css) ==================== -->
+<section class="residents" id="residents" aria-labelledby="residentsTitle">
+  <h2 id="residentsTitle">모한숲 주민들</h2>
+  <ul class="resident-cards">
+    <li class="resident resident-spring">
+      <h3>정성진</h3>
+      <div class="resident-face"><img src="spring/images/robo.png" alt="푸른 늑대 로보"></div>
+      <dl>
+        <dt>취미</dt>
+        <dd>게임, 축구, 농구</dd>
+        <dt>장래희망</dt>
+        <dd>작은 와인 스토어를 운영하는 재즈바 사장</dd>
+      </dl>
+      <a href="spring/insa.html" aria-label="정성진의 집 놀러 가기">집 놀러 가기</a>
+    </li>
+    <li class="resident resident-yumin">
+      <h3>유민</h3>
+      <div class="resident-face"><img src="yumin/그림/유민_카드.webp" alt="긴 머리에 빨간 목도리를 한 개구리"></div>
+      <dl>
+        <dt>취미</dt>
+        <dd>숨쉬기</dd>
+        <dt>장래희망</dt>
+        <dd>세상을 누비는 멋쟁이 개구리</dd>
+      </dl>
+      <a href="yumin/insa.html" aria-label="유민의 집 놀러 가기">집 놀러 가기</a>
+    </li>
+    <li class="resident resident-jumin">
+      <h3>김주민</h3>
+      <div class="resident-face"><img src="images/kyle.png" alt="초록 개구리 카일"></div>
+      <dl>
+        <dt>취미</dt>
+        <dd>맛집탐방, 풋살, 롤</dd>
+        <dt>장래희망</dt>
+        <dd>낚시하러 여기저기 다니는 한량</dd>
+      </dl>
+      <a href="jumin/insa.html" aria-label="김주민의 집 놀러 가기">집 놀러 가기</a>
+    </li>
+    <li class="resident resident-youngin">
+      <h3>영인</h3>
+      <div class="resident-face"><img src="Youngin/character.png" alt="분홍색 강아지"></div>
+      <dl>
+        <dt>취미</dt>
+        <dd>여행 다니기, 노래 듣기, 야구 경기 관람</dd>
+        <dt>장래희망</dt>
+        <dd class="blank">아직 적지 않았어요</dd>
+      </dl>
+      <a href="Youngin/insa.html" aria-label="영인의 집 놀러 가기">집 놀러 가기</a>
+    </li>
+  </ul>
+</section>
 
 <!-- ==================== 지도와 카드 ==================== -->
 <main class="forest" id="forest">

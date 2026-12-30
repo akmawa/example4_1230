@@ -1,0 +1,34 @@
+/* ============ 주민 카드 네 장 담당: 성진 ============
+   첫 화면과 지도 사이에 있는 "모한숲 주민들" 칸이에요. */
+.residents { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; background: #69b04b url("../spring/images/동물의숲-배경화면.jpg") center 82% / cover no-repeat; }
+.residents > h2 { margin-bottom: 52px; padding: 8px 40px 12px; border-radius: 50% / 45%; background: #1d4378; color: #fffbe6; font-size: clamp(27px, 4vw, 40px); transform: rotate(-2deg); }
+.resident-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 20px; width: 100%; max-width: 1160px; }
+
+/* --theme: 주민마다 다른 색 */
+.resident { position: relative; display: flex; flex-direction: column; align-items: center; padding: 44px 20px 24px; border-radius: 48px / 40px; background: linear-gradient(var(--theme) 130px, #fffbe6 130px); box-shadow: 0 6px 16px rgba(40, 50, 20, .3); transition: transform .2s; }
+.resident:hover, .resident:focus-within { transform: translateY(-8px); }
+.resident-spring { --theme: #8fb8dc; }
+.resident-yumin { --theme: #e79a8c; }
+.resident-jumin { --theme: #a9d67c; }
+.resident-youngin { --theme: #f4b6c8; }
+.resident h3 { position: absolute; top: -18px; left: 16px; margin: 0; padding: 4px 24px 6px; border-radius: 50px / 24px; background: #1d4378; color: #fffbe6; font-size: 22px; font-weight: 400; transform: rotate(-4deg); }
+
+/* 전신 이미지에서 얼굴만 보이도록 잘라 내요 */
+.resident-face { position: relative; width: 170px; height: 170px; overflow: hidden; border: 6px solid #fff; border-radius: 46%; background: #fffcee; }
+.resident-face img { position: absolute; top: 6%; left: 6%; width: 88%; }
+.resident-yumin .resident-face img { top: 4%; left: -4%; width: 108%; }
+.resident-youngin .resident-face img { top: 3%; left: -25%; width: 146%; }
+
+.resident dl { flex: 1; width: 100%; margin: 18px 0 6px; }
+.resident dt { width: max-content; padding: 0 12px 1px; border-radius: 20px; background: #16852a; color: #fff; font-size: 15px; }
+.resident dd { margin: 4px 4px 14px; }
+.resident dd.blank { opacity: .75; }
+
+.resident a { padding: 7px 24px 9px; border-radius: 50px / 24px; background: #f5b400; color: #3a2829; text-decoration: none; }
+/* 카드 어디를 눌러도 이동해요 */
+.resident a::after { content: ""; position: absolute; inset: 0; border-radius: 48px / 40px; }
+.resident a:focus-visible { outline: none; }
+.resident a:focus-visible::after { outline: 4px solid #1d4378; }
+
+@media (max-width: 960px) { .resident-cards { grid-template-columns: repeat(2, 1fr); max-width: 620px; } }
+@media (max-width: 560px) { .resident-cards { grid-template-columns: 1fr; max-width: 340px; } }
